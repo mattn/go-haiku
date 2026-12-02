@@ -242,13 +242,9 @@ func FindWithOpt(text string, rule []int, opt *Opt) ([]string, error) {
 				}
 			}
 			tokens[i].Surface = surface
-			for k := 0; k < (j - i); k++ {
-				if i+1+k < len(tokens) && j+k < len(tokens) {
-					tokens[i+1+k] = tokens[j+k]
-				}
-			}
-			tokens = tokens[:len(tokens)-(j-i)+1]
-			i--
+			// The inner loop has consumed every consecutive katakana token,
+			// so drop tokens[i+1:j] and move on to the next index.
+			tokens = append(tokens[:i+1], tokens[j:]...)
 		}
 	}
 
