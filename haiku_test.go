@@ -64,3 +64,13 @@ func TestFindKatakanaTerminates(t *testing.T) {
 		}
 	}
 }
+
+// 並立助詞 connects the word before it: 章太郎|と英子の is not a phrase break.
+// UniDic calls it 格助詞, so the rule is tested by itself.
+func TestParticleLeading(t *testing.T) {
+	for _, kind := range []string{"並立助詞", "格助詞", "係助詞", "接続助詞", "連体化"} {
+		if isWord(nil, []string{"助詞", kind}) {
+			t.Errorf("%s must not lead a phrase", kind)
+		}
+	}
+}
